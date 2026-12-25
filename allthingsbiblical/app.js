@@ -2,7 +2,7 @@
    Until checkout is connected, items show "Coming soon".
    When the store server is ready, set API to its address: the app then loads
    your Printful products and prices from it and checkout opens. */
-const API = "";   // e.g. "https://cashcow-reviews-api.onrender.com/api/atb"
+const API = "https://cashcow-reviews-api.onrender.com/api/atb";
 const EMAIL = "messagerangelhelper@proton.me";
 
 let CLOTHING = [
@@ -40,7 +40,7 @@ function show(tab) {
 function buyArea(item, kind) {
   if (!item.price) return `<span class="tag gold">Coming soon</span><div class="buttons"><a class="btn ghost" href="${notify(item.name)}">Tell me when it's ready</a></div>`;
   const sizes = item.sizes ? `<select class="size" id="size-${esc(item.id)}">${item.sizes.map((s) => `<option>${esc(s)}</option>`).join("")}</select>` : "";
-  return `<div class="price">${money(item.price)}</div>${sizes}<div class="buttons"><button class="btn purple" onclick="add('${kind}','${esc(item.id)}')">Add to cart</button></div>`;
+  return `<div class="price">${item.sizes ? "From " : ""}${money(item.price)}</div>${sizes}<div class="buttons"><button class="btn purple" onclick="add('${kind}','${esc(item.id)}')">Add to cart</button></div>`;
 }
 
 function paintShop() {
@@ -118,7 +118,7 @@ async function loadProducts() {
     const data = await r.json();
     if (Array.isArray(data.clothing) && data.clothing.length) CLOTHING = data.clothing;
     if (Array.isArray(data.tones) && data.tones.length) TONES = data.tones;
-    paintShop(); paintCart();
+    paintShop(); if (!paid) paintCart();
   } catch (e) {}
 }
 
@@ -130,4 +130,14 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catc
 
 if (location.hash === "#tones") show("tones");
 if (location.hash === "#cart") show("cart");
-paintShop(); paintCart(); loadProducts();
+// Back from a paid checkout: send the order to the printer and say thank you.
+const paid = new URLSearchParams(location.search).get("paid");
+if (paid && API) {
+  cart = []; saveCart(); show("cart");
+  $("cartList").innerHTML = `<div class="empty"><div style="font-size:46px">🙏</div><b style="color:#251033;font-size:20px">Thank you! Your order is in.</b><br>
+    We're printing it now. You'll get an email when it ships.<br><br><a class="btn purple" href="../index.html">Back to Messager Angel Helper</a></div>`;
+  fetch(API + "/confirm", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ session_id: paid }) }).catch(() => {});
+  history.replaceState(null, "", location.pathname + "#cart");
+}
+
+paintShop(); if (!paid) paintCart(); loadProducts();
