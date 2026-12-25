@@ -2,16 +2,16 @@
    When your YouTube channel is ready, put its channel ID below (it starts with UC).
    The Live page and the Podcast page then show your videos by themselves. */
 const SITE = {
-  youtubeChannelId: "",        // e.g. "UCxxxxxxxxxxxxxxxxxxxxxx"
+  youtubeChannelId: "UClrFMiY-Gle5LUa571eyQQg",   // Ark Of Grace Ministries
   podcastPlaylistId: "",       // e.g. "PLxxxxxxxxxxxxxxxx" (your podcast playlist on YouTube)
-  newsPlaylistId: "",          // your "Prophetic End Time News" playlist on YouTube (shows every report)
+  newsPlaylistId: "UUlrFMiY-Gle5LUa571eyQQg",     // every upload on the channel, newest first (swap for a playlist ID to narrow it)
   newsVideoId: "STZKu-2iwJ8",  // newest single report, used until the playlist is set
   newsVideoIsShort: true,      // true for a YouTube Short (tall video)
   email: "messagerangelhelper@proton.me",
   booking: "https://calendar.app.google/EN2JKFxhsdDoq1B26",
   whatsapp: "https://call.whatsapp.com/video/TAD4dhy5UKtOZpl9NphkJj",
   cashapp: "https://cash.app/$messengerangelhelper",
-  youtube: "",                 // your channel link, e.g. "https://youtube.com/@yourname"
+  youtube: "https://www.youtube.com/@arkofgraceministries",
   facebook: "",
   tiktok: "",
 };
