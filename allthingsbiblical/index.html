@@ -1,0 +1,81 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>All Things Biblical | Messager Angel Helper</title>
+<meta name="description" content="All Things Biblical: Christian ringtones, faith apparel and gifts from Messager Angel Helper.">
+<meta name="theme-color" content="#251033">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="../style.css">
+<style>
+body{padding-bottom:76px}
+.appbar{position:sticky;top:0;z-index:20;background:#13081e;color:#fff;border-bottom:1px solid #3a1d52}
+.appbar-in{max-width:1000px;margin:auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
+.appbar a.back{color:#d8c8e6;font:700 13px Arial;text-decoration:none}
+.appbar .name{flex:1;font:900 17px Georgia,serif;color:var(--g2);text-align:center}
+.cart-btn{position:relative;background:none;border:1px solid #5b3a77;color:#fff;border-radius:10px;padding:7px 11px;font:800 14px Arial;cursor:pointer}
+.cart-btn b{position:absolute;top:-7px;right:-7px;background:var(--g);color:#24152a;border-radius:10px;font-size:11px;padding:1px 6px}
+.tabs{position:fixed;bottom:0;left:0;right:0;z-index:20;background:#13081e;border-top:1px solid #3a1d52;display:flex;padding-bottom:env(safe-area-inset-bottom)}
+.tabs button{flex:1;background:none;border:0;color:#cdbdd4;font:700 12px Arial;padding:10px 4px 12px;cursor:pointer}
+.tabs button span{display:block;font-size:20px;margin-bottom:2px}
+.tabs button.on{color:var(--g2)}
+.pane{display:none}.pane.on{display:block}
+.welcome{background:radial-gradient(circle at 80% 20%,#d5a72b44,transparent 30%),linear-gradient(135deg,#13081e,#4a1e6c);color:#fff;border-radius:18px;padding:22px;margin:18px 0}
+.welcome h1{font-size:30px;margin:4px 0 6px}
+.welcome p{margin:0;color:#efe4f6;font:15px/1.6 Arial}
+.install{display:none;margin-top:14px}
+.cart-line{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.cart-line .t{flex:1}
+.cart-line h3{margin:0;font-size:16px;color:var(--p)}
+.cart-line p{margin:0;color:var(--muted);font:13px Arial}
+.qty{display:flex;align-items:center;gap:8px;font:800 15px Arial}
+.qty button{width:30px;height:30px;border-radius:8px;border:1px solid #d8c8e6;background:#fff;color:var(--p2);font:800 16px Arial;cursor:pointer}
+.total{display:flex;justify-content:space-between;font:800 18px Arial;color:var(--p);margin:16px 2px}
+.empty{text-align:center;color:var(--muted);font:15px Arial;padding:40px 10px}
+.note{font:13px/1.6 Arial;color:var(--muted);text-align:center}
+select.size{margin-top:8px;width:100%;padding:9px;border-radius:10px;border:1px solid #d8c8e6;font:14px Arial;background:#fff}
+</style></head><body>
+
+<div class="appbar"><div class="appbar-in">
+  <a class="back" href="../index.html">← Messager Angel Helper</a>
+  <div class="name">All Things Biblical</div>
+  <button class="cart-btn" onclick="show('cart')">🛒<b id="count">0</b></button>
+</div></div>
+
+<main class="wrap">
+  <section class="pane on" id="pane-shop">
+    <div class="welcome">
+      <div class="eyebrow">✝ All Things Biblical</div>
+      <h1>Wear the Word</h1>
+      <p>Faith apparel and gifts that start conversations. Every purchase supports the teaching, podcast and outreach.</p>
+      <button class="btn install" id="installBtn">📲 ADD THE APP TO YOUR PHONE</button>
+    </div>
+    <div class="cards" id="clothing"></div>
+  </section>
+
+  <section class="pane" id="pane-tones">
+    <div class="welcome">
+      <div class="eyebrow">🎵 Ringtones</div>
+      <h1>Let Your Phone Praise Him</h1>
+      <p>Worship and scripture tones for calls, texts and alarms. Buy once and keep them on iPhone or Android.</p>
+    </div>
+    <div class="episodes" id="tones"></div>
+  </section>
+
+  <section class="pane" id="pane-cart">
+    <div class="title" style="margin:22px auto 16px"><div class="eyebrow">🛒 Your cart</div><h2>Ready to Check Out?</h2></div>
+    <div id="cartList"></div>
+    <div id="cartTotal"></div>
+    <button class="btn purple" id="checkoutBtn" style="width:100%">CHECK OUT SECURELY</button>
+    <p class="note" id="checkoutNote">Clothing is printed for you and shipped to your door. Ringtones download right after you pay.</p>
+  </section>
+</main>
+
+<nav class="tabs">
+  <button class="on" data-tab="shop" onclick="show('shop')"><span>👕</span>Clothing</button>
+  <button data-tab="tones" onclick="show('tones')"><span>🎵</span>Ringtones</button>
+  <button data-tab="cart" onclick="show('cart')"><span>🛒</span>Cart</button>
+  <button onclick="location.href='../index.html#salvation'"><span>✝</span>Know Jesus</button>
+</nav>
+
+<script src="app.js"></script>
+</body></html>

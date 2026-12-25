@@ -18,7 +18,7 @@ const PAGES = [
   ["live.html", "Live", "live-link"],
   ["podcast.html", "Podcast"],
   ["teaching.html", "Teaching"],
-  ["store.html", "Store"],
+  ["allthingsbiblical/", "All Things Biblical"],
   ["advertise.html", "Advertise"],
   ["contact.html", "Contact & Give"],
 ];

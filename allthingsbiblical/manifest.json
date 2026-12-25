@@ -1,0 +1,14 @@
+{
+  "name": "All Things Biblical",
+  "short_name": "All Things Biblical",
+  "description": "Christian ringtones, faith apparel and gifts from Messager Angel Helper.",
+  "start_url": "/allthingsbiblical/",
+  "scope": "/allthingsbiblical/",
+  "display": "standalone",
+  "background_color": "#fffaf1",
+  "theme_color": "#251033",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
