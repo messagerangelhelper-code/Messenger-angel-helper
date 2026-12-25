@@ -4,7 +4,9 @@
 const SITE = {
   youtubeChannelId: "",        // e.g. "UCxxxxxxxxxxxxxxxxxxxxxx"
   podcastPlaylistId: "",       // e.g. "PLxxxxxxxxxxxxxxxx" (your podcast playlist on YouTube)
-  newsPlaylistId: "",          // your "Prophetic End Time News" playlist on YouTube
+  newsPlaylistId: "",          // your "Prophetic End Time News" playlist on YouTube (shows every report)
+  newsVideoId: "STZKu-2iwJ8",  // newest single report, used until the playlist is set
+  newsVideoIsShort: true,      // true for a YouTube Short (tall video)
   email: "messagerangelhelper@proton.me",
   booking: "https://calendar.app.google/EN2JKFxhsdDoq1B26",
   whatsapp: "https://call.whatsapp.com/video/TAD4dhy5UKtOZpl9NphkJj",
@@ -82,6 +84,10 @@ const PAGES = [
     let src = "";
     if (kind === "live" && SITE.youtubeChannelId) src = `https://www.youtube.com/embed/live_stream?channel=${SITE.youtubeChannelId}`;
     if (kind === "news" && SITE.newsPlaylistId) src = `https://www.youtube.com/embed/videoseries?list=${SITE.newsPlaylistId}`;
+    else if (kind === "news" && SITE.newsVideoId) {
+      src = `https://www.youtube.com/embed/${SITE.newsVideoId}?rel=0`;
+      if (SITE.newsVideoIsShort) box.classList.add("short");
+    }
     if (kind === "podcast" && SITE.podcastPlaylistId) src = `https://www.youtube.com/embed/videoseries?list=${SITE.podcastPlaylistId}`;
     if (src) box.innerHTML = `<iframe src="${src}" title="${kind === "live" ? "Live stream" : "Podcast"}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
   });
