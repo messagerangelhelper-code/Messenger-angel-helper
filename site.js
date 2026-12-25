@@ -4,6 +4,7 @@
 const SITE = {
   youtubeChannelId: "",        // e.g. "UCxxxxxxxxxxxxxxxxxxxxxx"
   podcastPlaylistId: "",       // e.g. "PLxxxxxxxxxxxxxxxx" (your podcast playlist on YouTube)
+  newsPlaylistId: "",          // your "Prophetic End Time News" playlist on YouTube
   email: "messagerangelhelper@proton.me",
   booking: "https://calendar.app.google/EN2JKFxhsdDoq1B26",
   whatsapp: "https://call.whatsapp.com/video/TAD4dhy5UKtOZpl9NphkJj",
@@ -18,6 +19,7 @@ const PAGES = [
   ["live.html", "Live", "live-link"],
   ["podcast.html", "Podcast"],
   ["teaching.html", "Teaching"],
+  ["news.html", "End Time News"],
   ["allthingsbiblical/", "All Things Biblical"],
   ["advertise.html", "Advertise"],
   ["contact.html", "Contact & Give"],
@@ -63,7 +65,7 @@ const PAGES = [
     footer.innerHTML = invite + `
     <footer class="foot"><div class="foot-in">
       <div><strong>✝ Messager Angel Helper</strong><br>Teaching • Podcast • Live • Outreach • Healing • Restoration<br><br>“The love of Christ constraineth us.” 2 Corinthians 5:14</div>
-      <div><b style="color:#fff">Explore</b><br>${PAGES.slice(1, 7).map(([h, l]) => `<a href="${h}">${l}</a>`).join("<br>")}</div>
+      <div><b style="color:#fff">Explore</b><br>${PAGES.slice(1, 8).map(([h, l]) => `<a href="${h}">${l}</a>`).join("<br>")}</div>
       <div><b style="color:#fff">Connect</b><br><a href="mailto:${SITE.email}">${SITE.email}</a><br><a href="${SITE.booking}" target="_blank" rel="noopener">Book a session</a><br><a href="${SITE.cashapp}" target="_blank" rel="noopener">Give through Cash App</a>${social ? "<br>" + social : ""}</div>
     </div><div class="copy">© ${new Date().getFullYear()} Messager Angel Helper. Scripture quotations are from the King James Version.</div></footer>`;
   }
@@ -73,6 +75,7 @@ const PAGES = [
     const kind = box.dataset.player;
     let src = "";
     if (kind === "live" && SITE.youtubeChannelId) src = `https://www.youtube.com/embed/live_stream?channel=${SITE.youtubeChannelId}`;
+    if (kind === "news" && SITE.newsPlaylistId) src = `https://www.youtube.com/embed/videoseries?list=${SITE.newsPlaylistId}`;
     if (kind === "podcast" && SITE.podcastPlaylistId) src = `https://www.youtube.com/embed/videoseries?list=${SITE.podcastPlaylistId}`;
     if (src) box.innerHTML = `<iframe src="${src}" title="${kind === "live" ? "Live stream" : "Podcast"}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
   });
