@@ -14,7 +14,7 @@ let CLOTHING = [
   { id: "journal", art: "Be Ye Holy", sub: "JOURNAL · 1 PETER 1:16", name: "Prayer Journal", text: "For prayers, scriptures and answered prayers.", cream: true },
 ];
 let TONES = [
-  { id: "well-done", name: "Well Done, Good and Faithful Servant", text: "Spoken scripture · Matthew 25:21" },
+  { id: "well-done", name: "Well Done, Good and Faithful Servant", text: "Spoken scripture · Matthew 25:21", price: 199, preview: "previews/well-done.mp3" },
   { id: "amazing-grace", name: "Amazing Grace", text: "Gentle piano · 30 sec" },
   { id: "highway", name: "Highway of Holiness", text: "Uplifting gospel · 30 sec" },
   { id: "walk", name: "Walk With Christ", text: "Soft worship · 30 sec" },
@@ -135,8 +135,14 @@ const paid = new URLSearchParams(location.search).get("paid");
 if (paid && API) {
   cart = []; saveCart(); show("cart");
   $("cartList").innerHTML = `<div class="empty"><div style="font-size:46px">🙏</div><b style="color:#251033;font-size:20px">Thank you! Your order is in.</b><br>
-    We're printing it now. You'll get an email when it ships.<br><br><a class="btn purple" href="../index.html">Back to Messager Angel Helper</a></div>`;
-  fetch(API + "/confirm", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ session_id: paid }) }).catch(() => {});
+    Clothing is printed and shipped to you; ringtone downloads appear below and in your email.<br><br><a class="btn purple" href="../index.html">Back to Messager Angel Helper</a></div>`;
+  fetch(API + "/confirm", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ session_id: paid }) })
+    .then((r) => r.json()).then((d) => {
+      if (!d.downloads || !d.downloads.length) return;
+      $("cartList").innerHTML += `<div class="panel" style="margin-top:14px;text-align:center"><h3 style="color:#251033;margin:0 0 6px">🎵 Your ringtones</h3>
+        <p class="note">We also emailed you these links.</p>` + d.downloads.map((x) => `<p style="margin:12px 0 4px"><b>${esc(x.name)}</b></p>
+        <div class="buttons" style="justify-content:center;margin-top:6px"><a class="btn purple" href="${esc(x.iphone)}">iPhone download</a><a class="btn ghost" href="${esc(x.android)}">Android download</a></div>`).join("") + `</div>`;
+    }).catch(() => {});
   history.replaceState(null, "", location.pathname + "#cart");
 }
 
