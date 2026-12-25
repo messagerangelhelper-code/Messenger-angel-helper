@@ -7,19 +7,12 @@
   <div class="eyebrow">📰 Prophetic End Time News</div><h1>Prophetic <span>End Time News</span></h1>
   <p class="lead">Today's headlines in the light of Bible prophecy. Watch the latest reports and stay ready.</p>
   <div class="quote">“Watch therefore: for ye know not what hour your Lord doth come.” <b>Matthew 24:42</b></div>
-  <div class="buttons" id="uploadBox" style="display:none"><a class="btn" href="https://www.youtube.com/upload" target="_blank" rel="noopener">⬆️ UPLOAD A NEW VIDEO TO YOUTUBE</a></div>
+  <div class="buttons uploadBox" style="display:none"><a class="btn" href="https://www.youtube.com/upload" target="_blank" rel="noopener">⬆️ UPLOAD A NEW VIDEO TO YOUTUBE</a></div>
 </div></div></header>
 <section class="section"><div class="wrap">
   <div class="video" data-player="news"><div class="soon"><div><b>First reports coming soon</b>New Prophetic End Time News videos will play right here.</div></div></div>
   <div style="margin-top:30px"><div class="ad-slot"><b>Sponsor spot</b>Your church, ministry or Christian business could be featured on Prophetic End Time News. <a href="advertise.html">See advertising options</a></div></div>
 </div></section>
-<script>
-  // The upload button shows only on Chris's phone: open news.html?upload=1 once and it stays on.
-  try {
-    if (new URLSearchParams(location.search).get("upload") === "1") localStorage.setItem("mah-uploader", "1");
-    if (localStorage.getItem("mah-uploader") === "1") document.getElementById("uploadBox").style.display = "flex";
-  } catch (e) {}
-</script>
 
 <div id="site-footer"></div>
 <script src="site.js"></script>

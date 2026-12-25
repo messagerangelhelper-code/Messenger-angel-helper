@@ -70,6 +70,12 @@ const PAGES = [
     </div><div class="copy">© ${new Date().getFullYear()} Messager Angel Helper. Scripture quotations are from the King James Version.</div></footer>`;
   }
 
+  // The YouTube upload button shows only on Chris's phone: open news.html?upload=1 once and it stays on.
+  try {
+    if (new URLSearchParams(location.search).get("upload") === "1") localStorage.setItem("mah-uploader", "1");
+    if (localStorage.getItem("mah-uploader") === "1") document.querySelectorAll(".uploadBox").forEach((b) => (b.style.display = "flex"));
+  } catch (e) {}
+
   // Live and podcast players: show the video once a channel or playlist is set.
   document.querySelectorAll("[data-player]").forEach((box) => {
     const kind = box.dataset.player;
