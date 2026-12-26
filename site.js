@@ -2,6 +2,7 @@
    When your YouTube channel is ready, put its channel ID below (it starts with UC).
    The Live page and the Podcast page then show your videos by themselves. */
 const SITE = {
+  showArkVideos: false,        // paused until Ark Of Grace Ministries says yes; set to true to turn her videos back on
   youtubeChannelId: "UClrFMiY-Gle5LUa571eyQQg",   // Ark Of Grace Ministries
   podcastPlaylistId: "",       // e.g. "PLxxxxxxxxxxxxxxxx" (your podcast playlist on YouTube)
   newsPlaylistId: "UUlrFMiY-Gle5LUa571eyQQg",     // every upload on the channel, newest first (swap for a playlist ID to narrow it)
@@ -39,7 +40,10 @@ const PAGES = [
       <nav class="nav">${nav}</nav></div></div>`;
   }
 
-  const social = [["Ark Of Grace Ministries on YouTube", SITE.youtube], ["Facebook", SITE.facebook], ["TikTok", SITE.tiktok]]
+  if (!SITE.showArkVideos) {
+    document.querySelectorAll(".credit, .news-in").forEach((el) => (el.style.display = "none"));
+  }
+  const social = [["Ark Of Grace Ministries on YouTube", SITE.showArkVideos ? SITE.youtube : ""], ["Facebook", SITE.facebook], ["TikTok", SITE.tiktok]]
     .filter(([, url]) => url).map(([n, url]) => `<a href="${url}" target="_blank" rel="noopener">${n}</a>`).join("<br>");
   const footer = document.getElementById("site-footer");
   if (footer) {
@@ -76,6 +80,7 @@ const PAGES = [
   document.querySelectorAll("[data-player]").forEach((box) => {
     const kind = box.dataset.player;
     let src = "";
+    if (!SITE.showArkVideos && (kind === "live" || kind === "news")) return;
     if (kind === "live" && SITE.youtubeChannelId) src = `https://www.youtube.com/embed/live_stream?channel=${SITE.youtubeChannelId}`;
     if (kind === "news" && SITE.newsPlaylistId) src = `https://www.youtube.com/embed/videoseries?list=${SITE.newsPlaylistId}`;
     else if (kind === "news" && SITE.newsVideoId) {
