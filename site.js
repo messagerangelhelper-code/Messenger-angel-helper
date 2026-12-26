@@ -39,7 +39,7 @@ const PAGES = [
       <nav class="nav">${nav}</nav></div></div>`;
   }
 
-  const social = [["YouTube", SITE.youtube], ["Facebook", SITE.facebook], ["TikTok", SITE.tiktok]]
+  const social = [["Ark Of Grace Ministries on YouTube", SITE.youtube], ["Facebook", SITE.facebook], ["TikTok", SITE.tiktok]]
     .filter(([, url]) => url).map(([n, url]) => `<a href="${url}" target="_blank" rel="noopener">${n}</a>`).join("<br>");
   const footer = document.getElementById("site-footer");
   if (footer) {
@@ -71,12 +71,6 @@ const PAGES = [
       <div><b style="color:#fff">Connect</b><br><a href="mailto:${SITE.email}">${SITE.email}</a><br><a href="${SITE.booking}" target="_blank" rel="noopener">Book a session</a><br><a href="${SITE.cashapp}" target="_blank" rel="noopener">Give through Cash App</a>${social ? "<br>" + social : ""}</div>
     </div><div class="copy">© ${new Date().getFullYear()} Messager Angel Helper. Scripture quotations are from the King James Version.</div></footer>`;
   }
-
-  // The YouTube upload button shows only on Chris's phone: open news.html?upload=1 once and it stays on.
-  try {
-    if (new URLSearchParams(location.search).get("upload") === "1") localStorage.setItem("mah-uploader", "1");
-    if (localStorage.getItem("mah-uploader") === "1") document.querySelectorAll(".uploadBox").forEach((b) => (b.style.display = "flex"));
-  } catch (e) {}
 
   // Live and podcast players: show the video once a channel or playlist is set.
   document.querySelectorAll("[data-player]").forEach((box) => {
