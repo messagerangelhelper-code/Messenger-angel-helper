@@ -5,6 +5,8 @@ const SITE = {
   showArkVideos: false,        // paused until Ark Of Grace Ministries says yes; set to true to turn her videos back on
   youtubeChannelId: "UClrFMiY-Gle5LUa571eyQQg",   // Ark Of Grace Ministries
   podcastPlaylistId: "",       // e.g. "PLxxxxxxxxxxxxxxxx" (your podcast playlist on YouTube)
+  applePodcastUrl: "",         // your show's Apple Podcasts link, once it's approved
+  spotifyPodcastUrl: "",       // your show's Spotify link, once it's approved
   newsPlaylistId: "UUlrFMiY-Gle5LUa571eyQQg",     // every upload on the channel, newest first (swap for a playlist ID to narrow it)
   newsVideoId: "STZKu-2iwJ8",  // newest single report, used until the playlist is set
   newsVideoIsShort: true,      // true for a YouTube Short (tall video)
@@ -74,6 +76,22 @@ const PAGES = [
       <div><b style="color:#fff">Explore</b><br>${PAGES.slice(1, 8).map(([h, l]) => `<a href="${h}">${l}</a>`).join("<br>")}</div>
       <div><b style="color:#fff">Connect</b><br><a href="mailto:${SITE.email}">${SITE.email}</a><br><a href="${SITE.booking}" target="_blank" rel="noopener">Book a session</a><br><a href="${SITE.cashapp}" target="_blank" rel="noopener">Give through Cash App</a>${social ? "<br>" + social : ""}</div>
     </div><div class="copy">© ${new Date().getFullYear()} Messager Angel Helper. Scripture quotations are from the King James Version.</div></footer>`;
+  }
+
+  // Podcast page: episodes from podcast/episodes.json, plus "listen on" buttons.
+  const list = document.getElementById("episodeList");
+  if (list) {
+    const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    fetch("podcast/episodes.json", { cache: "no-store" }).then((r) => r.json()).then((eps) => {
+      if (!eps.length) { list.innerHTML = `<p class="credit dark" style="text-align:center">The first episode is coming soon.</p>`; return; }
+      list.innerHTML = eps.map((e, i) => `<div class="episode"><div class="num">${eps.length - i}</div><div style="flex:1">
+        <h3>${esc(e.title)}</h3><p>${esc(e.date)}${e.seconds ? " · " + Math.round(e.seconds / 60) + " min" : ""}</p><p>${esc(e.description)}</p>
+        <audio controls preload="none" src="podcast/episodes/${encodeURIComponent(e.file)}" style="width:100%;margin-top:8px"></audio></div></div>`).join("");
+    }).catch(() => {});
+    const subs = document.querySelector(".podcast-subscribe");
+    if (subs) subs.innerHTML = [["🎧 Apple Podcasts", SITE.applePodcastUrl], ["🟢 Spotify", SITE.spotifyPodcastUrl]]
+      .filter(([, u]) => u).map(([n, u]) => `<a class="btn purple" href="${u}" target="_blank" rel="noopener">${n}</a>`).join("")
+      + `<a class="btn ghost" href="podcast/feed.xml">📡 Podcast feed (RSS)</a>`;
   }
 
   // Live and podcast players: show the video once a channel or playlist is set.

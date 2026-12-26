@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Truth in Love Podcast</title>
+    <link>https://messengerangelhelper.com/podcast.html</link>
+    <atom:link href="https://messengerangelhelper.com/podcast/feed.xml" rel="self" type="application/rss+xml"/>
+    <language>en-us</language>
+    <description>Real conversations about faith, healing, restoration and walking with Christ in everyday life. Truth spoken in love from Messager Angel Helper. “For the love of Christ constraineth us.” 2 Corinthians 5:14</description>
+    <itunes:summary>Real conversations about faith, healing, restoration and walking with Christ in everyday life. Truth spoken in love from Messager Angel Helper. “For the love of Christ constraineth us.” 2 Corinthians 5:14</itunes:summary>
+    <itunes:author>Messager Angel Helper</itunes:author>
+    <itunes:owner><itunes:name>Messager Angel Helper</itunes:name><itunes:email>messagerangelhelper@proton.me</itunes:email></itunes:owner>
+    <itunes:image href="https://messengerangelhelper.com/podcast/cover.jpg"/>
+    <image><url>https://messengerangelhelper.com/podcast/cover.jpg</url><title>Truth in Love Podcast</title><link>https://messengerangelhelper.com/podcast.html</link></image>
+    <itunes:category text="Religion &amp; Spirituality"><itunes:category text="Christianity"/></itunes:category>
+    <itunes:explicit>false</itunes:explicit>
+    <itunes:type>episodic</itunes:type>
+
+  </channel>
+</rss>
