@@ -32,6 +32,7 @@ body{padding-bottom:76px}
 .total{display:flex;justify-content:space-between;font:800 18px Arial;color:var(--p);margin:16px 2px}
 .empty{text-align:center;color:var(--muted);font:15px Arial;padding:40px 10px}
 .note{font:13px/1.6 Arial;color:var(--muted);text-align:center}
+.card{position:relative}.card.best{border:2px solid var(--g)}
 select.size{margin-top:8px;width:100%;padding:9px;border-radius:10px;border:1px solid #d8c8e6;font:14px Arial;background:#fff}
 </style></head><body>
 
@@ -47,9 +48,19 @@ select.size{margin-top:8px;width:100%;padding:9px;border-radius:10px;border:1px 
       <div class="eyebrow">✝ All Things Biblical</div>
       <h1>Wear the Word</h1>
       <p>Faith apparel and gifts that start conversations. Every purchase supports the teaching, podcast and outreach.</p>
+      <p style="margin-top:12px"><a href="#newyear" onclick="show('newyear')" style="color:#f1d16a;font:800 14px Arial">🎆 New Year cards &amp; talking book are here →</a></p>
       <button class="btn install" id="installBtn">📲 ADD THE APP TO YOUR PHONE</button>
     </div>
     <div class="cards" id="clothing"></div>
+  </section>
+
+  <section class="pane" id="pane-newyear">
+    <div class="welcome">
+      <div class="eyebrow">🎆 New Year 2027</div>
+      <h1>Start the Year With the Word</h1>
+      <p>Scripture cards to send to family and friends, and a talking book for your New Year memories. $2.99 each, or everything for $9.99.</p>
+    </div>
+    <div class="cards" id="newyear"></div>
   </section>
 
   <section class="pane" id="pane-tones">
@@ -66,12 +77,13 @@ select.size{margin-top:8px;width:100%;padding:9px;border-radius:10px;border:1px 
     <div id="cartList"></div>
     <div id="cartTotal"></div>
     <button class="btn purple" id="checkoutBtn" style="width:100%">CHECK OUT SECURELY</button>
-    <p class="note" id="checkoutNote">Clothing is printed for you and shipped to your door. Ringtones download right after you pay.</p>
+    <p class="note" id="checkoutNote">Clothing is printed for you and shipped to your door. Ringtones, cards and the book download right after you pay.</p>
   </section>
 </main>
 
 <nav class="tabs">
   <button class="on" data-tab="shop" onclick="show('shop')"><span>👕</span>Clothing</button>
+  <button data-tab="newyear" onclick="show('newyear')"><span>🎆</span>New Year</button>
   <button data-tab="tones" onclick="show('tones')"><span>🎵</span>Ringtones</button>
   <button data-tab="cart" onclick="show('cart')"><span>🛒</span>Cart</button>
   <button onclick="location.href='../index.html#salvation'"><span>✝</span>Know Jesus</button>

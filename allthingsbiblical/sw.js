@@ -1,6 +1,6 @@
 // Lets phones install All Things Biblical as an app. Pages always load fresh
 // when online; the saved copy is only used when there's no connection.
-const CACHE = "atb-v3";
+const CACHE = "atb-v4";
 const FILES = ["./", "index.html", "app.js", "manifest.json", "icon-192.png", "../style.css"];
 self.addEventListener("install", (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener("activate", (e) => e.waitUntil(
