@@ -22,13 +22,13 @@ let TONES = [
   { id: "scripture-text", name: "Scripture Text Tone", text: "Bell chime · 3 sec" },
 ];
 
-// New Year digital items: $2.99 each, never more than $9.99 (which buys the whole bundle).
+// New Year digital items: $2.99 each. Clip art: all 8 cards for $9.99 (4+ cards become the bundle). The book is separate.
 const CARD_LIST = [["happy-new-year", "Happy New Year 2027", "Lamentations 3:23"], ["new-thing", "Behold, I Will Do a New Thing", "Isaiah 43:19"],
   ["all-things-new", "All Things Are Become New", "2 Corinthians 5:17"], ["crown-the-year", "Thou Crownest the Year", "Psalm 65:11"],
   ["new-every-morning", "New Every Morning", "Lamentations 3:22-23"], ["press-toward", "I Press Toward the Mark", "Philippians 3:13-14"],
   ["thoughts-of-peace", "Thoughts of Peace", "Jeremiah 29:11"], ["trust-in-the-lord", "Trust in the LORD", "Proverbs 3:5-6"]];
 let DIGITAL = [
-  { id: "ny-bundle", kind: "bundle", name: "New Year Bundle: Everything", text: "All 8 cards, the talking book and every New Year ringtone, for one price.", price: 999, image: "newyear/bundle.jpg" },
+  { id: "ny-bundle", kind: "bundle", name: "New Year Clip Art Bundle: All 8 Cards", text: "All 8 New Year scripture cards to download and send, for one price.", price: 999, image: "newyear/bundle.jpg" },
   { id: "ny-book", kind: "book", name: "New Year Memories Talking Book", text: "A talking book: a cartoon guide reads seven New Year scriptures aloud, then you fill pages with your own 2026 photos and memories and your prayers for 2027.", price: 299, image: "newyear/book-cover.jpg" },
   ...CARD_LIST.map(([id, name, ref]) => ({ id: "ny-" + id, kind: "card", name, text: `New Year card · ${ref} · to download and send`, price: 299, image: `newyear/${id}.jpg` })),
 ];
@@ -104,7 +104,8 @@ function lookup(l) { return (l.kind === "tone" ? TONES : l.kind === "digital" ? 
 
 function paintCart() {
   cart = cart.filter((l) => { const it = lookup(l); return it && it.price; });
-  if (cart.some((l) => l.id === "ny-bundle")) cart = cart.filter((l) => l.kind !== "digital" || l.id === "ny-bundle");
+  const isCard = (l) => l.kind === "digital" && l.id !== "ny-book";
+  if (cart.some((l) => l.id === "ny-bundle")) cart = cart.filter((l) => !isCard(l) || l.id === "ny-bundle");
   if ($("newyear")) paintNewYear();
   const n = cart.reduce((s, l) => s + l.qty, 0);
   $("count").textContent = n;
@@ -114,11 +115,11 @@ function paintCart() {
     return;
   }
   let total = 0;
-  const dig = cart.filter((l) => l.kind === "digital");
+  const dig = cart.filter((l) => l.kind === "digital" && l.id !== "ny-book");
   const digTotal = dig.reduce((s, l) => s + lookup(l).price, 0);
   const capped = dig.length > 1 && digTotal >= BUNDLE_PRICE;
   $("cartList").innerHTML = cart.map((l) => {
-    const it = lookup(l); if (l.kind !== "digital") total += it.price * l.qty;
+    const it = lookup(l); if (!dig.includes(l)) total += it.price * l.qty;
     return `<div class="cart-line"><div class="t"><h3>${esc(it.name)}</h3><p>${l.size ? "Size " + esc(l.size) + " · " : ""}${money(it.price)}</p></div>
       <div class="qty"><button onclick="change('${esc(l.key)}',-1)">−</button>${l.qty}${l.kind === "clothing" ? `<button onclick="change('${esc(l.key)}',1)">+</button>` : ""}</div></div>`;
   }).join("");
@@ -126,8 +127,8 @@ function paintCart() {
     total += capped ? BUNDLE_PRICE : digTotal;
     const left = Math.ceil((BUNDLE_PRICE - digTotal) / 299);
     $("cartList").innerHTML += capped
-      ? `<div class="panel" style="text-align:center;margin:4px 0 10px">🎉 <b>Bundle price!</b> You pay ${money(BUNDLE_PRICE)} and get the <b>whole New Year Bundle</b>: all 8 cards, the talking book and the New Year ringtones.</div>`
-      : (dig.some((l) => l.id === "ny-bundle") ? "" : `<p class="note">Add ${left} more New Year item${left > 1 ? "s" : ""} and you get <b>everything</b> for ${money(BUNDLE_PRICE)}.</p>`);
+      ? `<div class="panel" style="text-align:center;margin:4px 0 10px">🎉 <b>Bundle price!</b> Your cards are ${money(BUNDLE_PRICE)}, and you get <b>all 8 New Year cards</b>.</div>`
+      : (dig.some((l) => l.id === "ny-bundle") ? "" : `<p class="note">Add ${left} more card${left > 1 ? "s" : ""} and you get <b>all 8 cards</b> for ${money(BUNDLE_PRICE)}.</p>`);
   }
   $("cartTotal").innerHTML = `<div class="total"><span>Subtotal</span><span>${money(total)}</span></div><p class="note">Shipping and tax are added at checkout.</p>`;
   $("checkoutBtn").style.display = ""; $("checkoutNote").style.display = "";
