@@ -69,14 +69,19 @@ function paintShop() {
 
 function paintNewYear() {
   const inCart = (id) => cart.some((l) => l.kind === "digital" && l.id === id);
-  const order = ["bundle", "book", "card"];
+  const order = ["bundle", "book", "bookphoto", "card"];
   $("newyear").innerHTML = [...DIGITAL].sort((a, b) => order.indexOf(a.kind) - order.indexOf(b.kind)).map((d) => `<div class="card${d.kind === "bundle" ? " best" : ""}">
     ${d.kind === "bundle" ? `<span class="tag gold" style="position:absolute;top:12px;left:12px;z-index:2">BEST DEAL</span>` : ""}
     <img src="${esc(d.image)}" alt="${esc(d.name)}" style="width:100%;border-radius:14px;aspect-ratio:4/5;object-fit:cover">
     <h3>${esc(d.name)}</h3><p>${esc(d.text)}</p>
     ${d.kind === "book" ? `<p><a class="more" style="font:800 13px Arial;color:#512477" href="book/">▶ Try the free preview</a></p>` : ""}
     <div class="price">${money(d.price)}</div>
-    <div class="buttons"><button class="btn purple" ${inCart(d.id) ? "disabled" : ""} onclick="add('digital','${esc(d.id)}')">${inCart(d.id) ? "In your cart ✓" : "Add to cart"}</button></div></div>`).join("");
+    <div class="buttons"><button class="btn purple" ${inCart(d.id) ? "disabled" : ""} onclick="add('digital','${esc(d.id)}')">${inCart(d.id) ? "In your cart ✓" : "Add to cart"}</button></div></div>`).join("")
+    + (DIGITAL.some((d) => d.id === "ny-book-photo") ? "" : `<div class="card">
+    <img src="newyear/book-cover.jpg" alt="Talking Photo Book" style="width:100%;border-radius:14px;aspect-ratio:4/5;object-fit:cover">
+    <h3>Talking Photo Book</h3><p>The New Year Memories book, but YOU are on the cover: your own photo comes to life and talks.</p>
+    <div class="price">$9.99</div><span class="tag gold">Coming December 31</span>
+    <div class="buttons"><a class="btn ghost" href="${notify("Talking Photo Book")}">Tell me when it's ready</a></div></div>`);
 }
 
 function add(kind, id) {
