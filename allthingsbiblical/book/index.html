@@ -64,6 +64,11 @@ body{margin:0;background:radial-gradient(circle at 50% 0,#4a1e6c,#13081e 70%);mi
 .nav .count{flex:1;text-align:center;color:#e9dcf3;font:700 13px Arial}
 .nav button{min-width:92px}
 .lock{text-align:center;padding:30px 10px}
+.talkvid{width:230px;max-width:100%;border-radius:18px;border:4px solid var(--g);background:#000;display:block}
+.talkbox{background:#ffffff14;border:1px solid #ffffff33;border-radius:14px;padding:14px;margin:14px auto 0;max-width:380px;text-align:left}
+.talkbox h3{margin:0 0 6px;color:var(--g2);font:800 16px Arial}.talkbox p{margin:4px 0;text-align:left}
+.talkbox select,.talkbox textarea{width:100%;border-radius:8px;border:1px solid #d8c8e6;padding:8px;font:14px Arial;margin-top:6px;color:#251033;background:#fff}
+.talkbox textarea{height:70px}
 .lock h2{margin-top:10px}
 @media print{body{background:#fff}.top,.nav,.row,.noprint{display:none!important}.page{display:block!important;box-shadow:none;page-break-after:always;min-height:0;animation:none}}
 </style></head><body>
@@ -84,6 +89,7 @@ const API = "https://cashcow-reviews-api.onrender.com/api/atb";
 const params = new URLSearchParams(location.search);
 const ORDER = params.get("order") || "";
 const DEMO = !ORDER;
+let TALKING = false, TALKS_LEFT = 0, TALK_BUSY = false;
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
@@ -164,7 +170,7 @@ function shrink(file, size) {
     res(c.toDataURL("image/jpeg", 0.82)); URL.revokeObjectURL(img.src); }; img.onerror = () => res(""); img.src = URL.createObjectURL(file); });
 }
 function pickPhoto(cb) { const i = document.createElement("input"); i.type = "file"; i.accept = "image/*";
-  i.onchange = async () => { if (i.files[0]) cb(await shrink(i.files[0], 900)); }; i.click(); }
+  i.onchange = async () => { if (i.files[0]) cb(await shrink(i.files[0], 1088)); }; i.click(); }
 
 // ---- The talking voice (the phone's own reading voice) ----
 const SPEEDS = [["🐢 Slow", 0.8], ["🐢 Normal", 0.95], ["🐇 Fast", 1.15]];
@@ -191,13 +197,63 @@ function coverPage() {
   const hi = store.name ? `Happy New Year, ${store.name}!` : "Happy New Year!";
   return `<section class="page cover" data-say="${esc(hi + " Welcome to your New Year Memories book. I'm your guide. Together we'll read seven promises from God's Word for the new year, then you'll fill these pages with your favorite memories of 2026 and your prayers for 2027. Tap next whenever you're ready.")}">
    <div class="eyebrow">✝ All Things Biblical</div><h1>New Year<br>Memories</h1><p>2026 in pictures · 2027 in prayer</p>
-   ${guide(false)}
+   ${store.talkVideo ? `<div class="stage"><video class="talkvid" id="talkVid" playsinline controls></video></div>` : guide(false)}
    <p id="hello" style="font:900 20px Georgia;color:#f1d16a">${esc(hi)}</p>
-   <div class="row"><button class="btn gold" onclick="say(this.closest('.page').dataset.say, this.closest('.page'))">🔊 Tap to hear</button>
+   <div class="row"><button class="btn gold" onclick="hearCover(this.closest('.page'))">🔊 Tap to hear</button>
    <button class="btn ghost noprint" onclick="setPhoto()">📷 Put my photo on the cover</button></div>
+   ${TALKING ? talkPanel() : ""}
    <div class="noprint" style="max-width:300px;margin:12px auto 0"><input class="namebox" id="nameBox" placeholder="Whose book is this? (your name)" value="${esc(store.name)}"></div>
    <p class="small" style="margin-top:12px">Your photos and words stay on this phone. Use the same phone and browser to come back to your book.</p></section>`;
 }
+function talkPanel() {
+  const left = TALKS_LEFT, greet = `Happy New Year! This is ${store.name ? store.name + "'s" : "my"} New Year Memories book. Come look at my favorite moments from 2026, and my prayers for 2027!`;
+  if (store.talkVideo && !left) return "";
+  return `<div class="talkbox noprint" id="talkBox"><h3>🎬 ${store.talkVideo ? "Make a new talking photo" : "Make your photo talk"}</h3>
+    <p class="small" style="text-align:left">${store.photo ? "We'll use the photo on your cover." : "First tap “Put my photo on the cover” and choose a clear photo of a face."} You can make ${left} more.</p>
+    <select id="talkVoice"><option value="woman">Woman's voice</option><option value="woman2">Woman's voice 2</option><option value="man">Man's voice</option><option value="man2">Man's voice 2</option></select>
+    <textarea id="talkText" maxlength="300">${esc(greet)}</textarea>
+    <div class="row" style="justify-content:flex-start"><button class="btn gold" id="talkGo" onclick="makeTalk()" ${left ? "" : "disabled"}>Make it talk</button></div>
+    <p class="small" id="talkMsg" style="text-align:left"></p></div>`;
+}
+function hearCover(page) {
+  const v = document.getElementById("talkVid");
+  if (v) { stop(); v.currentTime = 0; v.play().catch(() => {}); return; }
+  say(page.dataset.say, page);
+}
+async function makeTalk() {
+  if (TALK_BUSY) return;
+  const msg = (t) => { const m = document.getElementById("talkMsg"); if (m) m.textContent = t; };
+  if (!store.photo) { msg("Tap “Put my photo on the cover” first."); return; }
+  const text = document.getElementById("talkText").value.trim();
+  if (!text) { msg("Type what your photo should say."); return; }
+  TALK_BUSY = true; document.getElementById("talkGo").disabled = true;
+  msg("Bringing your photo to life… this takes 1 to 3 minutes. Keep this page open.");
+  try {
+    const r = await fetch(API + "/talk/start", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ order: ORDER, image: store.photo, voice: document.getElementById("talkVoice").value, text }) });
+    const d = await r.json(); if (!r.ok) throw new Error(d.detail || "Something went wrong.");
+    for (let i = 0; i < 120; i++) {
+      await new Promise((ok) => setTimeout(ok, 4000));
+      const s = await (await fetch(API + "/talk/status?job=" + d.job)).json();
+      if (s.status === "failed") throw new Error(s.error || "We couldn't make it this time.");
+      if (s.status === "done") {
+        msg("Almost done… saving your video.");
+        const v = await fetch(API + "/talk/video?job=" + d.job);
+        if (!v.ok) throw new Error("Couldn't save the video. Please try again.");
+        store.talkVideo = await v.blob(); save(); TALKS_LEFT = Math.max(0, TALKS_LEFT - 1);
+        TALK_BUSY = false; at = 0; build();
+        const vid = document.getElementById("talkVid"); if (vid) vid.play().catch(() => {});
+        return;
+      }
+    }
+    throw new Error("This is taking too long. Please try again in a few minutes.");
+  } catch (e) { msg(e.message); TALK_BUSY = false; const b = document.getElementById("talkGo"); if (b) b.disabled = false; }
+}
+function paintTalk() {
+  const v = document.getElementById("talkVid");
+  if (v && store.talkVideo) { if (v._u) URL.revokeObjectURL(v._u); v._u = URL.createObjectURL(store.talkVideo); v.src = v._u; }
+}
+
 function versePage(p, i) {
   const words = `${p.title}. ${p.ref}. ${p.verse} ... ${p.reflect} ... Let's pray. ${p.prayer} Amen.`;
   return `<section class="page" data-say="${esc(words)}"><div class="eyebrow">Promise ${i + 1} of 7</div><h2>${esc(p.title)}</h2>
@@ -242,7 +298,7 @@ function build() {
   $("book").innerHTML = html.join("");
   pages = [...document.querySelectorAll(".page")];
   const nb = $("nameBox"); if (nb) nb.oninput = () => { store.name = nb.value.trim().slice(0, 30); save(); $("hello").textContent = store.name ? `Happy New Year, ${store.name}!` : "Happy New Year!"; };
-  paintPhoto(); go(Math.min(at, pages.length - 1));
+  paintPhoto(); paintTalk(); go(Math.min(at, pages.length - 1));
 }
 function go(n) {
   stop(); at = Math.max(0, Math.min(pages.length - 1, n));
@@ -259,7 +315,7 @@ document.addEventListener("touchstart", (e) => { if (!e.target.closest("textarea
 document.addEventListener("touchend", (e) => { if (sx === null) return; const d = e.changedTouches[0].clientX - sx; sx = null; if (Math.abs(d) > 70) go(at + (d < 0 ? 1 : -1)); });
 
 function paintPhoto() { document.querySelectorAll(".myphoto").forEach((im) => { if (store.photo) { im.src = store.photo; im.style.display = "block"; } else im.style.display = "none"; }); }
-function setPhoto() { pickPhoto((d) => { if (!d) return; store.photo = d; save(); paintPhoto(); say("Oh, that's a wonderful picture! Now you're on the cover of your own book."); }); }
+function setPhoto() { pickPhoto((d) => { if (!d) return; store.photo = d; save(); if (TALKING) { build(); return; } paintPhoto(); say("Oh, that's a wonderful picture! Now you're on the cover of your own book."); }); }
 function memPhoto(i, el) { pickPhoto((d) => { if (!d) return; store.mems[i].photo = d; save(); el.style.backgroundImage = `url('${d}')`; el.innerHTML = ""; }); }
 function readMems(start, page) {
   const lines = store.mems.slice(start, start + 4).filter((m) => m.text.trim()).map((m) => `In ${m.month}: ${m.text.trim()}`);
@@ -278,6 +334,7 @@ function readGoals(page) {
       const d = await r.json();
       if (!r.ok) throw new Error(d.detail || "This book link isn't valid.");
       await load(); if (!store.name && d.name) store.name = d.name;
+      if (d.talking) { TALKING = true; try { const t = await (await fetch(API + "/talk/left?order=" + encodeURIComponent(ORDER))).json(); TALKS_LEFT = t.left | 0; } catch (e) {} }
     } catch (e) {
       $("book").innerHTML = `<section class="page on"><div class="lock"><div style="font-size:40px">🔒</div><h2>We couldn't open this book</h2><p class="reflect" style="text-align:center">${esc(e.message)}</p>
         <p class="small">Use the link in your order email. Need help? Email messagerangelhelper@proton.me</p><div class="row"><a class="btn gold" href="../#newyear">Go to the shop</a></div></div></section>`;
